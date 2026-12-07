@@ -1,6 +1,6 @@
 # NYC Airbnb Listings: Clustering, Anomaly Detection, and Similarity
 
-An unsupervised-learning analysis of the 2019 New York City Airbnb dataset. The project groups listings into market segments, flags unusual listings, compares two similarity measures, and examines how large commercial hosts differ from small ones.
+Class project on Dataset using a Kaggle data on 2019 AirBnbs
 
 ## Questions
 
