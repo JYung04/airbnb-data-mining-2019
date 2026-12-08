@@ -1,6 +1,6 @@
 # NYC Airbnb Listings: Clustering, Anomaly Detection, and Similarity
 
-Class project on Dataset using a Kaggle data on 2019 AirBnbs
+Class project for COMP 418 Data Mining, using the 2019 NYC Airbnb data from Kaggle.
 
 ## Questions
 
@@ -11,7 +11,7 @@ Class project on Dataset using a Kaggle data on 2019 AirBnbs
 
 ## Data
 
-- **Source:** `AB_NYC_2019.csv` (Airbnb NYC listings, 2019). The file is included in this repo.
+- **Source:** `AB_NYC_2019.csv`, NYC Airbnb Open Data (2019) from Inside Airbnb via Kaggle: https://www.kaggle.com/datasets/dgomonov/new-york-city-airbnb-open-data. The file is included in this repo.
 - **Size:** 48,895 listings, 16 columns, 37,457 unique hosts, 221 neighborhoods.
 - **Cleaning:**
   - Dropped 11 listings with a `$0` price (48,884 remain).
@@ -38,11 +38,11 @@ Class project on Dataset using a Kaggle data on 2019 AirBnbs
 
 ## Results
 
+All charts and tables are in the notebook.
+
 ### 1. Four listing segments
 
 Silhouette scores for k = 3, 4, 5, 6 were 0.257, 0.272, 0.220, 0.240, so k = 4 was used.
-
-![Cluster profile table](cluster_profile_table.png)
 
 | Cluster | Listings | Avg price | Min nights | Host listings | Availability | Distance |
 |---|---|---|---|---|---|---|
@@ -56,8 +56,6 @@ The commercial cluster is 100% Manhattan and 99% entire homes, and consists of e
 ### 2. Unusual listings
 
 Isolation Forest flagged 489 listings (1%). With host listing count included, the flagged set is dominated by commercial hosts: 327 Sonder and 135 Blueground listings.
-
-![Isolation Forest comparison](isolation_forest_comparison.png)
 
 | Extreme listings | With host count | Without host count |
 |---|---|---|
@@ -86,12 +84,8 @@ Yes, at the extreme. The commercial cluster (Sonder, Blueground) lists at higher
 
 | File | Description |
 |---|---|
-| `Untitled.ipynb` | Main analysis notebook (cleaning, EDA, clustering, anomaly detection, nearest neighbors) |
-| `Linear_Regression.ipynb` | Separate regression notebook |
+| `nyc_airbnb_analysis.ipynb` | Main analysis notebook (cleaning, EDA, clustering, anomaly detection, nearest neighbors). Running it also creates `prepared_airbnb.csv`, `cluster_profile_table.png`, and `isolation_forest_comparison.png`. |
 | `AB_NYC_2019.csv` | Original 2019 NYC Airbnb dataset (48,895 rows, 16 columns) |
-| `prepared_airbnb.csv` | Cleaned dataset with raw and scaled features (48,884 rows, 15 columns) |
-| `cluster_profile_table.png` | Cluster summary table |
-| `isolation_forest_comparison.png` | Anomaly detection with vs. without host listing count |
 
 ## Running it
 
@@ -100,7 +94,7 @@ pip install pandas numpy scikit-learn matplotlib seaborn jupyter
 jupyter notebook
 ```
 
-Point the data-loading cell at `AB_NYC_2019.csv` in this repo (use a relative path, such as `AB_NYC_2019.csv`, if the file sits next to the notebook). K-means and Isolation Forest use `random_state=42`, so results should reproduce.
+Open the notebook and change the file path in the data-loading cell and the audit cell to wherever you saved `AB_NYC_2019.csv`. Then use Kernel > Restart & Run All. K-means and Isolation Forest use `random_state=42`, so results should reproduce.
 
 ## Limitations
 
@@ -108,3 +102,7 @@ Point the data-loading cell at `AB_NYC_2019.csv` in this repo (use a relative pa
 - `dist_center_km` is a flat-earth approximation to a single central point, not a travel distance.
 - Cluster separation is weak (best silhouette 0.272), so segment boundaries are soft.
 - Anomaly labels depend on the chosen features and the 1% contamination setting.
+
+## AI use
+
+I used Claude for help with coding and wording. Ran the code and checked the outputs myself.
