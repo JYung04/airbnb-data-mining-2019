@@ -85,7 +85,7 @@ Yes, at the extreme. The commercial cluster (Sonder, Blueground) lists at higher
 | File | Description |
 |---|---|
 | `nyc_airbnb_analysis.ipynb` | Main analysis notebook (cleaning, EDA, clustering, anomaly detection, nearest neighbors). Running it also creates `prepared_airbnb.csv`, `cluster_profile_table.png`, and `isolation_forest_comparison.png`. |
-| `AB_NYC_2019.csv` | Original 2019 NYC Airbnb dataset (48,895 rows, 16 columns) |
+| `prepared_airbnb.csv` | Cleaned dataset with the 6 mining features, raw and scaled (48,884 rows, 15 columns). Created by the last cells of the notebook. |` | Original 2019 NYC Airbnb dataset (48,895 rows, 16 columns) |
 
 ## Running it
 
